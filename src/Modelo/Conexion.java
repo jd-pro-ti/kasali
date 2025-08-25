@@ -1,26 +1,26 @@
 package Modelo;
 
-import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import javax.swing.filechooser.FileSystemView;
 
 public class Conexion {
 
-    Connection con;
+    private Connection con;
 
     public Connection getConnection() {
         try {
-            String url = FileSystemView.getFileSystemView().getDefaultDirectory().getPath();
-            File salida = new File(url + File.separator+ "sis_java.accdb");
-            String access = "jdbc:ucanaccess://" + salida;
-            con = DriverManager.getConnection(access);
+            // Ruta absoluta de tu archivo Access
+            String ruta = "C:/develop/Kasali_pv/sis_java.accdb";
+            
+            // Cadena de conexión UCanAccess
+            String url = "jdbc:ucanaccess://" + ruta;
+
+            con = DriverManager.getConnection(url);
             return con;
         } catch (SQLException e) {
-            System.out.println(e.toString());
+            System.out.println("Error de conexión: " + e.getMessage());
         }
         return null;
     }
-
 }
